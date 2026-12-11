@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080908-C861-MaximumAffineProjectiveTwoSidonSetOverFieldOfOrder19",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A\\subseteq\\mathbb{F}_{19}$. Call $A$ a projective $2$-Sidon set if, for every coefficient class $[a:b:c]\\in\\mathrm{PG}(2,19)$ with $b^2-ac\\ne0$, the equation $$auv+b(u+v)+c=0$$ has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$. Determine the maximum possible value of $|A|$ among such sets.",
+          "title": "Maximum size of an affine projective 2-Sidon set over the field with 19 elements",
+          "value": "The exact maximum is six. The sharp result gives both a six-element affine example and a universal bound on the number of points whose secants satisfy the prescribed concurrency constraint."
+        },
+        "zh": {
+          "statement": "设 $A\\subseteq\\mathbb{F}_{19}$。若对每个满足 $b^2-ac\\ne0$ 的射影系数类 $[a:b:c]\\in\\mathrm{PG}(2,19)$，方程 $$auv+b(u+v)+c=0$$ 至多有两组满足 $\\{u,v\\}\\subseteq A$ 且 $u\\ne v$ 的无序解，则称 $A$ 为射影 $2$-Sidon 集。求此类集合的最大基数 $|A|$。",
+          "title": "十九元有限域上仿射射影二阶 Sidon 集的最大基数",
+          "value": "最大基数恰为六。该精确结果同时给出一个六元素仿射例子和适用于所有合格集合的基数上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "ElonSG"
+        ],
+        "locator": "GitHub issue 43148, the paragraph stating the affine maximization problem over the field of order nineteen",
+        "path": "README.md",
+        "prior_credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general maximization problem in Section Six, Problem Six dot Four of Extremal secant size distributions in projective planes. Trureturing research preregistration issue 43148 states the specific affine problem over the field of order nineteen with Sidon parameter two. The pinned Trureturing Lean theorem proves attainment and the matching upper bound.",
+        "revision": "533ed66c3ada612793f5d793f76dbdfb30f51da5",
+        "sha256": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e"
+      },
+      "state": "preparing",
+      "target_digest": "c35e5fab9cd4e7b9cc40cfc1d815a8e35966ae0ec30a3d98d55c34413d249552"
+    }
+  }
 }
