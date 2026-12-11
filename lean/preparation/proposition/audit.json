@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The affine carrier contains each field element and omits the point at infinity on the projective completion of the conic.",
+      "clause": "affine-domain-and-parameters",
+      "conclusion": "The chosen domain and threshold specialize precisely the affine Sidon maximum in the original definition.",
+      "definitions": "Residues modulo the prime nineteen form the field of that order. Finsets realize all subsets of its affine line.",
+      "dependencies": "The paraphrase fixes the parameters from issue 43148 and uses the affine carrier in Problem Six dot Four.",
+      "hypotheses": "The field order and the threshold two are fixed by the deliberate choice of instance in the preregistration.",
+      "nonvacuity": "Subsets with no two-element pairs qualify, so the class of candidate Sidon sets is nonempty.",
+      "quantifiers": "The candidate predicate ranges over all finite subsets of the same field of order nineteen.",
+      "scope_and_credit": "The paper authors proposed the general family. The public issue independently states this finite affine case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero triple is excluded. If the first coefficient vanishes, the triple is still admissible when the second coefficient is nonzero.",
+      "clause": "admissible-coefficient-classes",
+      "conclusion": "Every eligible projective class is covered because it has a field triple representative.",
+      "definitions": "A nonzero discriminant gives a nonzero triple representing a point of the coefficient projective plane.",
+      "dependencies": "The discriminant is the square of the middle coefficient minus the product of the first and last, as in the paper.",
+      "hypotheses": "The filter bound is required under the nonzero discriminant hypothesis for the chosen triple.",
+      "nonvacuity": "A triple with only its second coefficient equal to one has nonzero discriminant, so the condition tests a genuine class.",
+      "quantifiers": "The universal quantifier runs over three field coefficients and applies the bound to every admissible representative.",
+      "scope_and_credit": "This clause is the coefficient condition of the paper with the field fixed by issue 43148.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero scaling is outside projective equivalence. An admissible triple never turns into one with zero discriminant under an allowed scale.",
+      "clause": "independence-of-representative",
+      "conclusion": "The discriminant is multiplied by the square of the scale and the pair polynomial by the scale, preserving admissibility and the pair count.",
+      "definitions": "Projective coefficient classes identify triples that differ by multiplication by a nonzero field element.",
+      "dependencies": "This correspondence uses field arithmetic and the homogeneity in the coefficients shown in the frozen assumption text.",
+      "hypotheses": "The scale belongs to the multiplicative group of the field, so it and its square are invertible.",
+      "nonvacuity": "Every admissible representative can be scaled by one and has invertible nonzero scales available in the field.",
+      "quantifiers": "For any representative and any nonzero scale, the tests agree for each pair, so quantifying over every representative or class is equivalent.",
+      "scope_and_credit": "The frozen source explains the passage between the projective class in the paper and the universal triple predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Switching the endpoints preserves the equation and gives the same finset. The diagonal is excluded by distinctness and two-element cardinality.",
+      "clause": "unordered-pair-condition",
+      "conclusion": "The filtered cardinality condition imposes at most two unordered solutions per coefficient class.",
+      "definitions": "The two-element powerset enumerates each unordered pair once, and the existential test checks its endpoints.",
+      "dependencies": "Multiplication and addition are commutative in the field, making the polynomial test independent of the order of endpoints.",
+      "hypotheses": "The endpoints lie in the two-element subset of the candidate set, are distinct, and satisfy the frozen symmetric equation.",
+      "nonvacuity": "For the second coefficient alone equal to one, the opposite nonzero residues form a distinct qualifying pair for that equation when both lie in the set.",
+      "quantifiers": "For each admissible coefficient choice, the count includes every unordered distinct pair of members with a vanishing expression.",
+      "scope_and_credit": "The equation, distinctness and unordered convention come from Problem Six dot Four and the exact preregistered instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper bound includes all qualifying sizes and includes equality. A mere upper bound would leave attainment undecided.",
+      "clause": "sharp-maximum",
+      "conclusion": "The frozen proposition answers the optimization problem with the value six by pairing an attaining set with a universal upper bound.",
+      "definitions": "An exact maximum of six means six is attained and no member of the family has cardinality exceeding six.",
+      "dependencies": "The identification of the target with the optimization question uses both conjuncts. The fixed theorem supplies evidence for them.",
+      "hypotheses": "Attainment requires both the stated size and the Sidon property. The upper bound applies to each set satisfying that same predicate.",
+      "nonvacuity": "The fixed upstream theorem supplies an explicit qualifying six-element set, meeting the existential part of the target.",
+      "quantifiers": "There exists an attaining candidate and every candidate with the defining property satisfies the same upper bound.",
+      "scope_and_credit": "Issue 43148 states and settles the finite instance. Its answer is used for the numeral in the target while the paper supplies the general question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3386c165a82662dd48bfd89cc751d7892503bb64d27bcf6923bc4e2eae5ced26",
+  "repository": "lean4human/L4H-20261211-080908-C861-MaximumAffineProjectiveTwoSidonSetOverFieldOfOrder19",
+  "reviewer_operation": "site-review-yPJTYJc7GYFEphGdf01zrKA1FuOyLf7ML_HyKJzSJEI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the definition and final maximization sentence in Problem Six dot Four, the parameter choice and exact task in issue 43148, and the frozen manuscript and Lean statement. The five clauses cover the affine carrier and fixed parameters, admissible classes, passage to representatives, unordered distinct solutions of the equation, and optimization. The Lean target answers the complete finite instance by requiring both a qualifying six-element set and a bound on every qualifying set.",
+  "source_digest": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e",
+  "target_id": "proposition"
+}

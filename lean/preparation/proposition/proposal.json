@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The preregistration fixes $q=19$ and $h=2$ in Nagy and Weiner's general problem and takes $A$ in the affine line $\\mathbb{F}_{19}$.",
+      "id": "affine-domain-and-parameters",
+      "lean_fragment": "let IsProjectiveTwoSidon : Finset (ZMod 19) → Prop := fun A =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every coefficient class $[a:b:c]\\in\\mathrm{PG}(2,19)$ with $b^2-ac\\ne0$",
+      "id": "admissible-coefficient-classes",
+      "lean_fragment": "∀ a b c : ZMod 19,\n      b ^ 2 - a * c ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replacing $(a,b,c)$ by $\\lambda(a,b,c)$ for $\\lambda\\in\\mathbb{F}_{19}^{\\times}$ multiplies the discriminant by $\\lambda^2$ and the left-hand side of the equation by $\\lambda$, so all representatives give the same condition.",
+      "id": "independence-of-representative",
+      "lean_fragment": "∀ a b c : ZMod 19,\n      b ^ 2 - a * c ≠ 0 →\n        ((A.powersetCard 2).filter (fun pair =>\n          ∃ u ∈ pair, ∃ v ∈ pair,\n            u ≠ v ∧ a * u * v + b * (u + v) + c = 0)).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the equation $$auv+b(u+v)+c=0$$ has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$",
+      "id": "unordered-pair-condition",
+      "lean_fragment": "((A.powersetCard 2).filter (fun pair =>\n          ∃ u ∈ pair, ∃ v ∈ pair,\n            u ≠ v ∧ a * u * v + b * (u + v) + c = 0)).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the maximum possible value of $|A|$ among such sets.",
+      "id": "sharp-maximum",
+      "lean_fragment": "∃ A : Finset (ZMod 19),\n    A.card = 6 ∧\n      IsProjectiveTwoSidon A ∧\n        ∀ B : Finset (ZMod 19), IsProjectiveTwoSidon B → B.card ≤ 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-533ed66c3ada612793f5d793f76dbdfb30f51da5",
+  "reading": {
+    "en": {
+      "contribution": "The proposition identifies the exact maximum as six. It requires a qualifying subset of six elements and an upper bound of six for every qualifying subset.",
+      "credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general question in Problem Six dot Four of their paper. The public account ElonSG stated the specific affine problem in Trureturing research preregistration issue 43148. The fixed Trureturing formal result supplies a witness and the matching upper bound.",
+      "motivation": "The problem asks how many points can be chosen on the affine part of a conic over the field with nineteen elements when no point off the conic can lie on more than two secants determined by the chosen points.",
+      "statement": "Let $A\\subseteq\\mathbb{F}_{19}$. Call $A$ a projective $2$-Sidon set if, for every coefficient class $[a:b:c]\\in\\mathrm{PG}(2,19)$ with $b^2-ac\\ne0$, the equation $$auv+b(u+v)+c=0$$ has at most two unordered solutions $\\{u,v\\}\\subseteq A$ with $u\\ne v$. Determine the maximum possible value of $|A|$ among such sets.",
+      "title": "Maximum size of an affine projective 2-Sidon set over the field with 19 elements"
+    },
+    "zh": {
+      "contribution": "命题把精确最大基数定为六，要求一个满足条件的六元素子集，并证明所有满足条件的子集的基数都不超过六。",
+      "credit": "Zoltán Lóránt Nagy 与 Zsuzsa Weiner 在论文第六节问题六点四提出一般问题。公开账户 ElonSG 在 Trureturing 研究预登记第 43148 号议题陈述十九元域上的具体仿射问题。固定的 Trureturing 形式化成果给出可达见证及与之相符的上界。",
+      "motivation": "这个问题研究十九元域上一条圆锥曲线的仿射部分最多能选多少点，要求曲线外的每个点至多落在由所选点确定的两条割线上。",
+      "statement": "设 $A\\subseteq\\mathbb{F}_{19}$。若对每个满足 $b^2-ac\\ne0$ 的射影系数类 $[a:b:c]\\in\\mathrm{PG}(2,19)$，方程 $$auv+b(u+v)+c=0$$ 至多有两组满足 $\\{u,v\\}\\subseteq A$ 且 $u\\ne v$ 的无序解，则称 $A$ 为射影 $2$-Sidon 集。求此类集合的最大基数 $|A|$。",
+      "title": "十九元有限域上仿射射影二阶 Sidon 集的最大基数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080908-C861-MaximumAffineProjectiveTwoSidonSetOverFieldOfOrder19",
+  "review_scope": {
+    "boundary_cases": "A zero discriminant excludes the triple, including the all-zero triple. The case of vanishing first coefficient with nonzero second coefficient remains admissible. Diagonal pairs are excluded and subsets with fewer than two elements have no counted pairs.",
+    "correspondence": {
+      "conclusion": "The Lean proposition supplies an attaining set of cardinality six and proves the same cardinality bound for every qualifying set.",
+      "correspondence": "Every admissible triple determines a projective class. Nonzero scaling preserves the discriminant condition and the equation on every pair, and two-element finsets count each unordered pair once.",
+      "definitions": "A qualifying subset has at most two unordered pairs with distinct endpoints on which each admissible symmetric polynomial in the two endpoints vanishes. A coefficient triple is admissible exactly when its discriminant is nonzero.",
+      "hypotheses": "The field size and pair limit are fixed. Candidate sets and coefficients range over the same field. The predicate imposes the pair bound only for triples having nonzero discriminant.",
+      "reviewer": "site-review-yPJTYJc7GYFEphGdf01zrKA1FuOyLf7ML_HyKJzSJEI",
+      "scope": "The reviewed proposition covers the exact affine instance in issue 43148. The original authors receive credit for the general question and the fixed upstream formal theorem receives credit for this answer.",
+      "source_statement": "Problem Six dot Four asks for the maximum size of a projective Sidon set. Issue 43148 specifically asks for the affine maximum over the field of order nineteen with Sidon parameter two."
+    },
+    "dependencies": "The standalone target uses Mathlib for finite sets and residues. The fixed Trureturing result is cited separately as prior solution evidence.",
+    "domains": "Residues modulo the prime nineteen form the field with nineteen elements. Every subset of this field is finite and can be represented by a finset. The projective plane parametrizes coefficients only.",
+    "nonvacuity": "Admissible coefficient classes exist and some small candidate subsets satisfy the pair condition automatically. The exact maximum further requires a qualifying subset of size six and covers every qualifying subset.",
+    "preparer": "site-publication-533ed66c3ada612793f5d793f76dbdfb30f51da5",
+    "reviewer": "site-review-yPJTYJc7GYFEphGdf01zrKA1FuOyLf7ML_HyKJzSJEI",
+    "source_sha256": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e",
+    "target_digest": "c35e5fab9cd4e7b9cc40cfc1d815a8e35966ae0ec30a3d98d55c34413d249552"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "ElonSG"
+    ],
+    "locator": "GitHub issue 43148, the paragraph stating the affine maximization problem over the field of order nineteen",
+    "path": "README.md",
+    "prior_credit": "Zoltán Lóránt Nagy and Zsuzsa Weiner posed the general maximization problem in Section Six, Problem Six dot Four of Extremal secant size distributions in projective planes. Trureturing research preregistration issue 43148 states the specific affine problem over the field of order nineteen with Sidon parameter two. The pinned Trureturing Lean theorem proves attainment and the matching upper bound.",
+    "revision": "533ed66c3ada612793f5d793f76dbdfb30f51da5",
+    "sha256": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e"
+  },
+  "source_digest": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e",
+  "sources": {
+    "README.md": {
+      "sha256": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let IsProjectiveTwoSidon : Finset (ZMod 19) → Prop := fun A =>\n    ∀ a b c : ZMod 19,\n      b ^ 2 - a * c ≠ 0 →\n        ((A.powersetCard 2).filter (fun pair =>\n          ∃ u ∈ pair, ∃ v ∈ pair,\n            u ≠ v ∧ a * u * v + b * (u + v) + c = 0)).card ≤ 2\n  ∃ A : Finset (ZMod 19),\n    A.card = 6 ∧\n      IsProjectiveTwoSidon A ∧\n        ∀ B : Finset (ZMod 19), IsProjectiveTwoSidon B → B.card ≤ 6\n",
+    "state": "preparing",
+    "target_digest": "c35e5fab9cd4e7b9cc40cfc1d815a8e35966ae0ec30a3d98d55c34413d249552"
+  },
+  "target_id": "proposition"
+}
