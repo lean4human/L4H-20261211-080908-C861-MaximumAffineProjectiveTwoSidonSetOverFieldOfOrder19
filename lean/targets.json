@@ -24,6 +24,30 @@
           "value": "最大基数恰为六。该精确结果同时给出一个六元素仿射例子和适用于所有合格集合的基数上界。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero discriminant excludes the triple, including the all-zero triple. The case of vanishing first coefficient with nonzero second coefficient remains admissible. Diagonal pairs are excluded and subsets with fewer than two elements have no counted pairs.",
+        "correspondence": {
+          "conclusion": "The Lean proposition supplies an attaining set of cardinality six and proves the same cardinality bound for every qualifying set.",
+          "correspondence": "Every admissible triple determines a projective class. Nonzero scaling preserves the discriminant condition and the equation on every pair, and two-element finsets count each unordered pair once.",
+          "definitions": "A qualifying subset has at most two unordered pairs with distinct endpoints on which each admissible symmetric polynomial in the two endpoints vanishes. A coefficient triple is admissible exactly when its discriminant is nonzero.",
+          "hypotheses": "The field size and pair limit are fixed. Candidate sets and coefficients range over the same field. The predicate imposes the pair bound only for triples having nonzero discriminant.",
+          "reviewer": "site-review-yPJTYJc7GYFEphGdf01zrKA1FuOyLf7ML_HyKJzSJEI",
+          "scope": "The reviewed proposition covers the exact affine instance in issue 43148. The original authors receive credit for the general question and the fixed upstream formal theorem receives credit for this answer.",
+          "source_statement": "Problem Six dot Four asks for the maximum size of a projective Sidon set. Issue 43148 specifically asks for the affine maximum over the field of order nineteen with Sidon parameter two."
+        },
+        "dependencies": "The standalone target uses Mathlib for finite sets and residues. The fixed Trureturing result is cited separately as prior solution evidence.",
+        "domains": "Residues modulo the prime nineteen form the field with nineteen elements. Every subset of this field is finite and can be represented by a finset. The projective plane parametrizes coefficients only.",
+        "evidence": {
+          "audit_sha256": "1898014518298f74cc624fd64b9f19295ad4439af625a1f045d3e52b62df7714",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3386c165a82662dd48bfd89cc751d7892503bb64d27bcf6923bc4e2eae5ced26"
+        },
+        "nonvacuity": "Admissible coefficient classes exist and some small candidate subsets satisfy the pair condition automatically. The exact maximum further requires a qualifying subset of size six and covers every qualifying subset.",
+        "preparer": "site-publication-533ed66c3ada612793f5d793f76dbdfb30f51da5",
+        "reviewer": "site-review-yPJTYJc7GYFEphGdf01zrKA1FuOyLf7ML_HyKJzSJEI",
+        "source_sha256": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e",
+        "target_digest": "c35e5fab9cd4e7b9cc40cfc1d815a8e35966ae0ec30a3d98d55c34413d249552"
+      },
       "source": {
         "authors": [
           "ElonSG"
@@ -34,7 +58,7 @@
         "revision": "533ed66c3ada612793f5d793f76dbdfb30f51da5",
         "sha256": "43b2b6029d61fef53d107728532bf9fd01dd2e097d55cb39b9b8c2488a63b78e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c35e5fab9cd4e7b9cc40cfc1d815a8e35966ae0ec30a3d98d55c34413d249552"
     }
   }
